@@ -1,0 +1,39 @@
+<footer class="field-index" id="field-index" tabindex="-1" aria-labelledby="field-index-title">
+    <div class="field-index-heading">
+        <div class="page-wrap">
+            <h2 id="field-index-title">Field index</h2>
+        </div>
+    </div>
+    <div class="field-index-print">
+        <div class="page-wrap field-index-overlay">
+            <nav class="field-index-key" aria-labelledby="field-index-title">
+                <div class="field-index-column">
+                    <h3>Work</h3>
+                    <ul>
+                        <li><a href="{{ url_for('projects') }}"{% if active_nav == 'projects' %} aria-current="page"{% endif %}>Side projects</a></li>
+                        <li><a href="{{ url_for('folloze_gtm') }}"{% if active_nav == 'folloze-gtm' %} aria-current="page"{% endif %}>GTM systems</a></li>
+                        <li><a href="{{ url_for('folloze_outbound_intent_loop') }}">Outbound engine</a></li>
+                        <li><a href="{{ site.github_url }}" target="_blank" rel="noopener" data-link-name="GitHub">GitHub</a></li>
+                        <li><a class="field-index-booking" href="{{ site.booking_url }}" target="_blank" rel="noopener" data-link-name="Book A Call">Book a working session</a></li>
+                    </ul>
+                </div>
+                <div class="field-index-column">
+                    <h3>Personal</h3>
+                    <ul>
+                        <li><a href="{{ url_for('now') }}"{% if active_nav == 'now' %} aria-current="page"{% endif %}>Now</a></li>
+                        <li><a href="{{ url_for('workouts') }}"{% if active_nav == 'workouts' %} aria-current="page"{% endif %}>Training log</a></li>
+                        <li><a href="{{ url_for('friends') }}"{% if active_nav == 'friends' %} aria-current="page"{% endif %}>People I read</a></li>
+                        <li><a href="{{ site.notion_embed_url }}" target="_blank" rel="noopener" data-link-name="Public Journal">Public journal</a></li>
+                        <li><a href="{{ url_for('links') }}"{% if active_nav == 'links' %} aria-current="page"{% endif %}>Contact &amp; links</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        {% set panorama = url_for('static', filename='images/lookout.webp') %}
+        {% set panorama_small = url_for('static', filename='images/lookout-960.webp') %}
+        <img class="field-index-art" src="{{ panorama }}" alt=""
+             srcset="{{ panorama_small }} 960w, {{ panorama }} 2172w"
+             sizes="(max-width: 500px) 540px, 100vw"
+             width="2172" height="724" loading="lazy" decoding="async">
+    </div>
+</footer>

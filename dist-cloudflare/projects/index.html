@@ -19,10 +19,12 @@
     <link rel="preload" href="/static/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/css/style.css?v=9">
+    <link rel="stylesheet" href="/static/css/field-index.css">
 
 </head>
 <body class="page-projects">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#field-index">Skip to field index</a>
 
     <header class="site-header">
         <div class="site-header-inner">
@@ -163,21 +165,45 @@
 
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div>
-                <span class="footer-mark">TH / 95</span>
-                <p>Building systems. Logging the miles. Sharing the field notes.</p>
-            </div>
-            <nav aria-label="Footer navigation">
-                <a href="/now" >Now</a>
-                <a href="/friends" >Friends</a>
-                <a href="https://github.com/0xTrey" target="_blank" rel="noopener" data-link-name="GitHub">GitHub ↗</a>
-                <a href="https://harnden.notion.site/My-Second-Brain-a2bcac8bd3424b6bbd838c709dc1bb73" target="_blank" rel="noopener" data-link-name="Public Journal">Journal ↗</a>
-                <a href="/links" >Contact</a>
+    <footer class="field-index" id="field-index" tabindex="-1" aria-labelledby="field-index-title">
+    <div class="field-index-heading">
+        <div class="page-wrap">
+            <h2 id="field-index-title">Field index</h2>
+        </div>
+    </div>
+    <div class="field-index-print">
+        <div class="page-wrap field-index-overlay">
+            <nav class="field-index-key" aria-labelledby="field-index-title">
+                <div class="field-index-column">
+                    <h3>Work</h3>
+                    <ul>
+                        <li><a href="/projects" aria-current="page">Side projects</a></li>
+                        <li><a href="/folloze-gtm">GTM systems</a></li>
+                        <li><a href="/projects/folloze-outbound-intent-loop">Outbound engine</a></li>
+                        <li><a href="https://github.com/0xTrey" target="_blank" rel="noopener" data-link-name="GitHub">GitHub</a></li>
+                        <li><a class="field-index-booking" href="https://app.reclaim.ai/m/harnden" target="_blank" rel="noopener" data-link-name="Book A Call">Book a working session</a></li>
+                    </ul>
+                </div>
+                <div class="field-index-column">
+                    <h3>Personal</h3>
+                    <ul>
+                        <li><a href="/now">Now</a></li>
+                        <li><a href="/workouts">Training log</a></li>
+                        <li><a href="/friends">People I read</a></li>
+                        <li><a href="https://harnden.notion.site/My-Second-Brain-a2bcac8bd3424b6bbd838c709dc1bb73" target="_blank" rel="noopener" data-link-name="Public Journal">Public journal</a></li>
+                        <li><a href="/links">Contact &amp; links</a></li>
+                    </ul>
+                </div>
             </nav>
         </div>
-    </footer>
+
+
+        <img class="field-index-art" src="/static/images/lookout.webp" alt=""
+             srcset="/static/images/lookout-960.webp 960w, /static/images/lookout.webp 2172w"
+             sizes="(max-width: 500px) 540px, 100vw"
+             width="2172" height="724" loading="lazy" decoding="async">
+    </div>
+</footer>
 
     <script src="/static/js/main.js?v=7"></script>
 

@@ -23,10 +23,12 @@
     <link rel="preload" href="{{ url_for('static', filename='fonts/ibm-plex-mono-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=9) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/field-index.css') }}">
     {% block page_styles %}{% endblock %}
 </head>
 <body class="page-{{ active_nav | default('default') }}">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#field-index">Skip to field index</a>
 
     <header class="site-header">
         <div class="site-header-inner">
@@ -57,21 +59,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div>
-                <span class="footer-mark">TH / 95</span>
-                <p>Building systems. Logging the miles. Sharing the field notes.</p>
-            </div>
-            <nav aria-label="Footer navigation">
-                <a href="/now" {% if active_nav == 'now' %}aria-current="page"{% endif %}>Now</a>
-                <a href="/friends" {% if active_nav == 'friends' %}aria-current="page"{% endif %}>Friends</a>
-                <a href="{{ site.github_url }}" target="_blank" rel="noopener" data-link-name="GitHub">GitHub ↗</a>
-                <a href="{{ site.notion_embed_url }}" target="_blank" rel="noopener" data-link-name="Public Journal">Journal ↗</a>
-                <a href="/links" {% if active_nav == 'links' %}aria-current="page"{% endif %}>Contact</a>
-            </nav>
-        </div>
-    </footer>
+    {% include "field_index.html" %}
 
     <script src="{{ url_for('static', filename='js/main.js', v=7) }}"></script>
     {% block page_scripts %}{% endblock %}

@@ -34,16 +34,19 @@ STRAVA_WORKOUT_CACHE = {
 }
 WORKOUTS_SNAPSHOT_PATH = Path(__file__).resolve().parent / 'data' / 'workouts_snapshot.json'
 
+BOOKING_URL = 'https://app.reclaim.ai/m/harnden'
+
 SITE_CONFIG = {
     'name': 'Trey Harnden',
     'bio': 'Sup, I\'m Trey. Huge fan of public parks, all things mountains, and make you sweat spicy food. I am a software newb using AI to build tools and agents for B2B sales and ABM. Generally a huge fan of building/learning in public, so check out my links page to see what I am building or where I am adventuring.',
     'avatar': 'images/trey-rainier-headshot.jpeg',
+    'booking_url': BOOKING_URL,
     'github_url': 'https://github.com/0xTrey',
     'notion_embed_url': 'https://harnden.notion.site/My-Second-Brain-a2bcac8bd3424b6bbd838c709dc1bb73',
     'strava_profile_url': 'https://www.strava.com/athletes/34654738',
     'social_links': [
         {'name': 'Public Journal', 'url': 'https://harnden.notion.site/My-Second-Brain-a2bcac8bd3424b6bbd838c709dc1bb73', 'icon': 'fas fa-book-open', 'category': 'personal'},
-        {'name': 'Book A Call', 'url': 'https://app.reclaim.ai/m/harnden', 'icon': 'fas fa-calendar-alt', 'category': 'professional'},
+        {'name': 'Book A Call', 'url': BOOKING_URL, 'icon': 'fas fa-calendar-alt', 'category': 'professional'},
         {'name': 'X (Twitter)', 'url': 'https://x.com/Trey_Harnden', 'icon': 'x-logo', 'category': 'social'},
         {'name': 'LinkedIn', 'url': 'https://www.linkedin.com/in/treyharnden/', 'icon': 'fab fa-linkedin', 'category': 'professional'},
         {'name': 'Strava', 'url': 'https://www.strava.com/athletes/34654738', 'icon': 'fab fa-strava', 'category': 'social'},
