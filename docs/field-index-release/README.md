@@ -9,3 +9,11 @@ Published November 30, 2026 on the seven main pages of TreyHarnden.com. The Fiel
 - WebKit verified the live footer at 1440 and 390 pixels, including artwork, ten links, focus and keyboard activation. The existing Reclaim booking page returned 200. [Desktop](desktop.webp) · [Phone](phone.webp)
 
 Build the static export with `WORKOUTS_USE_STATIC_SNAPSHOT=true uv run --locked python scripts/export_static.py`.
+
+## Archivo Black update
+
+Published November 30, 2026 from `67f0658`. Archivo Black is self-hosted and replaces the shared display font on the seven main pages. The homepage name scales to its available width. The footer and narrower section headings keep readable word breaks.
+
+- Cloudflare Pages production deployment `2f5d4979-9211-4bd0-bf0f-c16d055fb9c1`. The rollback point is `ce6997ef-7327-4421-9080-04cd234567cb`. [Immutable release](https://2f5d4979.treyharndencom-linktree.pages.dev/)
+- WebKit loaded Archivo Black on all seven local pages at 320, 390 and 1440 pixels. The live Home and Links pages passed desktop and phone checks. Seventy-two HTTP comparisons matched the release across the apex, `www`, and immutable deployment. The workout API and footer art matched the prior release.
+- [Archivo Black source and license](https://github.com/google/fonts/tree/main/ofl/archivoblack)
