@@ -1,6 +1,6 @@
 @font-face {
-    font-family: "Black Ops One";
-    src: url("../fonts/black-ops-one-latin-400.woff2") format("woff2");
+    font-family: "Archivo Black";
+    src: url("../fonts/archivo-black-latin-400.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -44,7 +44,7 @@
     --rust: #df4008;
     --rust-dark: #aa2d04;
     --white: #f7f7f2;
-    --display: "Black Ops One", Impact, sans-serif;
+    --display: "Archivo Black", "Arial Black", sans-serif;
     --mono: "IBM Plex Mono", "Courier New", monospace;
     --page: 1280px;
     --header-height: 76px;
@@ -2149,7 +2149,7 @@ figure {
     }
 
     .display-heading {
-        font-size: 2.8rem;
+        font-size: min(2.8rem, 10.75vw);
         line-height: 0.94;
     }
 
@@ -2210,12 +2210,12 @@ figure {
     }
 
     .page-masthead h1 {
-        font-size: 3.4rem;
+        font-size: min(3.4rem, 13.3vw);
         line-height: 0.9;
     }
 
     .page-links .page-masthead h1 {
-        font-size: 2.85rem;
+        font-size: min(2.85rem, 10.3vw);
     }
 
     .page-masthead-grid > div > p {

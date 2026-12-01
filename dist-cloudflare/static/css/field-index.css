@@ -158,6 +158,10 @@
 }
 
 @media (max-width: 350px) {
+    .field-index h2 {
+        font-size: min(2.75rem, 12.75vw);
+    }
+
     .field-index-key a {
         font-size: 0.875rem;
     }

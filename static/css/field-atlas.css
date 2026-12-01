@@ -53,7 +53,9 @@
 .atlas-marker:hover { color: var(--mint); border-color: var(--mint); }
 
 .atlas-copy {
+    --atlas-title-size: 6rem;
     position: relative;
+    container-type: inline-size;
     width: min(520px, 46%);
     margin-left: max(40px, calc((100% - 1280px) / 2));
     padding-top: 96px;
@@ -63,7 +65,8 @@
 .atlas-copy h1 {
     margin: 0 0 32px;
     color: var(--paper-bright);
-    font: 400 6rem/.9 var(--display);
+    font: 400 var(--atlas-title-size)/.9 var(--display);
+    font-size: min(var(--atlas-title-size), 17.6cqi);
     letter-spacing: 0;
     text-transform: uppercase;
 }
@@ -124,17 +127,17 @@
 }
 @media (max-width: 1120px) {
     .atlas-copy { width: 43%; padding-top: 72px; }
-    .atlas-copy h1 { font-size: 4.7rem; }
+    .atlas-copy h1 { --atlas-title-size: 4.7rem; }
     .atlas-copy p { font-size: .82rem; }
     .atlas-visual { left: 43%; }
 }
 @media (min-width: 841px) and (max-width: 960px) {
-    .atlas-copy h1 { font-size: 4.1rem; }
+    .atlas-copy h1 { --atlas-title-size: 4.1rem; }
 }
 @media (max-width: 840px) {
     .atlas-hero { height: auto; min-height: 0; padding-bottom: 52px; }
     .atlas-copy { width: auto; margin: 0; padding: 34px 28px 0; }
-    .atlas-copy h1 { font-size: 4.7rem; margin-bottom: 20px; }
+    .atlas-copy h1 { --atlas-title-size: 4.7rem; margin-bottom: 20px; }
     .atlas-copy p { max-width: 530px; margin-bottom: 20px; font-size: .85rem; line-height: 1.65; }
     .atlas-copy .button-row { width: auto; }
     .atlas-copy .button { width: auto; font-size: .65rem; }
@@ -146,7 +149,7 @@
 }
 @media (max-width: 640px) {
     .atlas-copy { padding: 30px 22px 0; }
-    .atlas-copy h1 { font-size: 3.6rem; }
+    .atlas-copy h1 { --atlas-title-size: 3.6rem; }
     .atlas-copy p { font-size: .76rem; line-height: 1.65; }
     .atlas-copy .button-row { display: flex; flex-direction: row; flex-wrap: wrap; }
     .atlas-copy .button { flex: 1 1 145px; padding-inline: 12px; font-size: .57rem; justify-content: space-between; }
@@ -156,14 +159,14 @@
     .atlas-marker { font-size: .5rem; padding: 2px 4px; transform: translate(8px, -55%); }
 }
 @media (max-width: 360px) {
-    .atlas-copy h1 { font-size: 3rem; }
+    .atlas-copy h1 { --atlas-title-size: 3rem; }
     .atlas-copy p { font-size: .68rem; }
     .atlas-copy .button { min-height: 42px; flex-basis: 120px; font-size: .52rem; padding-inline: 8px; }
     .atlas-visual { height: 245px; }
 }
 @media (max-width: 640px) and (max-height: 700px) {
     .atlas-copy { padding-top: 20px; }
-    .atlas-copy h1 { font-size: 2.8rem; margin-bottom: 14px; }
+    .atlas-copy h1 { --atlas-title-size: 2.8rem; margin-bottom: 14px; }
     .atlas-copy p { font-size: .65rem; margin-bottom: 14px; }
     .atlas-visual { height: 180px; }
 }
