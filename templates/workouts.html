@@ -46,7 +46,7 @@
         </div>
         <div class="workout-summary-item">
             <span class="workout-summary-value">{{ workout_data.summary.time_30 }}</span>
-            <span class="workout-summary-label">Moving time / 30d</span>
+            <span class="workout-summary-label">Activity time / 30d</span>
         </div>
     </div>
 </section>
@@ -64,7 +64,7 @@
 
         <div class="activity-directory" data-reveal>
             {% for activity in workout_data.activities %}
-            <a class="activity-row" href="{{ activity.url }}" target="_blank" rel="noopener" data-link-name="Strava">
+            <a class="activity-row" href="{{ activity.url }}" target="_blank" rel="noopener" data-link-name="Workout activity">
                 <span class="activity-date">{{ activity.date }}</span>
                 <span class="activity-main">
                     <strong>{{ activity.name }}</strong>

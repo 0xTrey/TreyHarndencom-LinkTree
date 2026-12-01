@@ -1,69 +1,69 @@
 {
   "connected": true,
   "snapshot": true,
-  "source": "Training snapshot",
-  "source_note": "Authenticated Strava training-log refresh captured on August 9, 2026. Recent activities, lifetime activity count, 2026 totals, and 30-day totals were refreshed from the live Strava activity log. All-time foot-mile totals, all-time run miles, all-time sport totals, and PRs remain the last verified fallback values because this pass stopped at the 2026 boundary instead of re-walking the full history.",
+  "source": "Body training snapshot",
+  "source_note": "Body workout snapshot from 2026-11-29; latest recorded activity: 2026-11-29. Counts use matched Garmin, Samsung Health and strength-log records. 1,444 unresolved source records are excluded. Mileage includes recorded distances only; time uses recorded activity duration. Running PRs retain the earlier verified Strava snapshot.",
   "connect_url": null,
   "summary": {
-    "lifetime_foot_miles": "7,541.4 mi",
-    "lifetime_workouts": "3,663",
-    "lifetime_run_miles": "2,837.6 mi",
-    "workouts_year": "498",
-    "workouts_30": "67",
-    "distance_30": "141.1 mi",
-    "time_30": "49h 23m"
+    "lifetime_foot_miles": "9,413.3 mi",
+    "lifetime_workouts": "5,047",
+    "lifetime_run_miles": "3,615.2 mi",
+    "workouts_year": "748",
+    "workouts_30": "72",
+    "distance_30": "129.1 mi",
+    "time_30": "49h 22m"
   },
   "year_label": "2026",
   "activities": [
     {
-      "date": "Aug 8",
-      "name": "Morning Walk",
+      "date": "Nov 29",
+      "name": "Milwaukee Walking",
       "sport_type": "Walk",
-      "device": "",
-      "distance": "4.60 mi",
-      "duration": "1:30:20",
-      "elevation": "66 ft",
-      "url": "https://www.strava.com/activities/19655820449"
+      "device": "Garmin",
+      "distance": "4.0 mi",
+      "duration": "1h 38m",
+      "elevation": "Not recorded",
+      "url": "https://connect.garmin.com/modern/activity/25238749997"
     },
     {
-      "date": "Aug 7",
-      "name": "Lunch Walk",
-      "sport_type": "Walk",
-      "device": "",
-      "distance": "1.25 mi",
-      "duration": "26:16",
-      "elevation": "16 ft",
-      "url": "https://www.strava.com/activities/19644192990"
-    },
-    {
-      "date": "Aug 7",
-      "name": "Morning Walk",
-      "sport_type": "Walk",
-      "device": "",
-      "distance": "3.17 mi",
-      "duration": "1:01:56",
-      "elevation": "46 ft",
-      "url": "https://www.strava.com/activities/19640235923"
-    },
-    {
-      "date": "Aug 6",
-      "name": "Afternoon Walk",
-      "sport_type": "Walk",
-      "device": "",
-      "distance": "0.74 mi",
-      "duration": "18:24",
-      "elevation": "7 ft",
-      "url": "https://www.strava.com/activities/19631627559"
-    },
-    {
-      "date": "Aug 6",
-      "name": "Lunch Run",
+      "date": "Nov 28",
+      "name": "Fox Point Running",
       "sport_type": "Run",
-      "device": "",
-      "distance": "2.47 mi",
-      "duration": "26:14",
-      "elevation": "23 ft",
-      "url": "https://www.strava.com/activities/19629503761"
+      "device": "Garmin",
+      "distance": "3.2 mi",
+      "duration": "32m",
+      "elevation": "Not recorded",
+      "url": "https://connect.garmin.com/modern/activity/25228234203"
+    },
+    {
+      "date": "Nov 28",
+      "name": "Fox Point Walking",
+      "sport_type": "Walk",
+      "device": "Garmin",
+      "distance": "2.9 mi",
+      "duration": "55m",
+      "elevation": "Not recorded",
+      "url": "https://connect.garmin.com/modern/activity/25227409144"
+    },
+    {
+      "date": "Nov 27",
+      "name": "Fox Point Walking",
+      "sport_type": "Walk",
+      "device": "Garmin",
+      "distance": "1.3 mi",
+      "duration": "34m",
+      "elevation": "Not recorded",
+      "url": "https://connect.garmin.com/modern/activity/25219535154"
+    },
+    {
+      "date": "Nov 27",
+      "name": "Fox Point Walking",
+      "sport_type": "Walk",
+      "device": "Garmin",
+      "distance": "1.5 mi",
+      "duration": "58m",
+      "elevation": "Not recorded",
+      "url": "https://connect.garmin.com/modern/activity/25217550828"
     }
   ],
   "strava_profile_url": "https://www.strava.com/athletes/34654738",
@@ -74,55 +74,43 @@
       "recent": [
         {
           "label": "Activities / Week",
-          "value": "3.0"
+          "value": "3.5"
         },
         {
           "label": "Avg Distance / Week",
-          "value": "9.0 mi"
+          "value": "11.6 mi"
         },
         {
           "label": "Avg Time / Week",
-          "value": "1h 31m"
-        },
-        {
-          "label": "Elev Gain / Week",
-          "value": "138 ft"
+          "value": "1h 55m"
         }
       ],
       "year": [
         {
           "label": "Activities",
-          "value": "82"
+          "value": "127"
         },
         {
           "label": "Distance",
-          "value": "282.4 mi"
+          "value": "428.3 mi"
         },
         {
           "label": "Time",
-          "value": "48h 55m"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "5,307 ft"
+          "value": "74h 8m"
         }
       ],
       "all_time": [
         {
           "label": "Activities",
-          "value": "577"
+          "value": "759"
         },
         {
           "label": "Distance",
-          "value": "2,837.6 mi"
+          "value": "3,615.2 mi"
         },
         {
           "label": "Time",
-          "value": "487h 47m"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "147,141 ft"
+          "value": "623h 31m"
         }
       ]
     },
@@ -132,55 +120,43 @@
       "recent": [
         {
           "label": "Activities / Week",
-          "value": "9.8"
+          "value": "10.2"
         },
         {
           "label": "Avg Distance / Week",
-          "value": "23.9 mi"
+          "value": "18.3 mi"
         },
         {
           "label": "Avg Time / Week",
-          "value": "8h 8m"
-        },
-        {
-          "label": "Elev Gain / Week",
-          "value": "315 ft"
+          "value": "7h 0m"
         }
       ],
       "year": [
         {
           "label": "Activities",
-          "value": "300"
+          "value": "459"
         },
         {
           "label": "Distance",
-          "value": "468.6 mi"
+          "value": "801.0 mi"
         },
         {
           "label": "Time",
-          "value": "170h 31m"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "5,302 ft"
+          "value": "326h 43m"
         }
       ],
       "all_time": [
         {
           "label": "Activities",
-          "value": "1,959"
+          "value": "2,631"
         },
         {
           "label": "Distance",
-          "value": "4,703.8 mi"
+          "value": "5,374.4 mi"
         },
         {
           "label": "Time",
-          "value": "1,597h 50m"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "234,645 ft"
+          "value": "2110h 47m"
         }
       ]
     },
@@ -190,31 +166,31 @@
       "recent": [
         {
           "label": "Activities / Week",
-          "value": "2.6"
+          "value": "3.0"
         },
         {
           "label": "Avg Time / Week",
-          "value": "1h 49m"
+          "value": "2h 18m"
         }
       ],
       "year": [
         {
           "label": "Activities",
-          "value": "78"
+          "value": "120"
         },
         {
           "label": "Time",
-          "value": "64h 49m"
+          "value": "96h 4m"
         }
       ],
       "all_time": [
         {
           "label": "Activities",
-          "value": "555"
+          "value": "634"
         },
         {
           "label": "Time",
-          "value": "568h 59m"
+          "value": "632h 53m"
         }
       ]
     },
@@ -224,19 +200,15 @@
       "recent": [
         {
           "label": "Activities / Week",
-          "value": "0.2"
+          "value": "0.0"
         },
         {
           "label": "Avg Distance / Week",
-          "value": "0.3 mi"
+          "value": "0.0 mi"
         },
         {
           "label": "Avg Time / Week",
-          "value": "1m 30s"
-        },
-        {
-          "label": "Elev Gain / Week",
-          "value": "5 ft"
+          "value": "0m"
         }
       ],
       "year": [
@@ -250,29 +222,21 @@
         },
         {
           "label": "Time",
-          "value": "6m 26s"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "20 ft"
+          "value": "6m"
         }
       ],
       "all_time": [
         {
           "label": "Activities",
-          "value": "64"
+          "value": "289"
         },
         {
           "label": "Distance",
-          "value": "478.2 mi"
+          "value": "610.3 mi"
         },
         {
           "label": "Time",
-          "value": "38h 42m"
-        },
-        {
-          "label": "Elev Gain",
-          "value": "6,072 ft"
+          "value": "96h 43m"
         }
       ]
     }
@@ -330,5 +294,13 @@
       "label": "Marathon",
       "value": "3:48:06"
     }
-  ]
+  ],
+  "body_provenance": {
+    "run_id": "3dc2f25ce34625a16c4597cc03061528e841da76d9a3f515920b4e6fef5f8448",
+    "snapshot_created_at": "2026-11-30T00:24:03.621049+00:00",
+    "latest_activity_date": "2026-11-29",
+    "held_source_records": 1444,
+    "missing_distance_records": 574,
+    "refreshed_at": "2026-11-30T00:24:08.863360+00:00"
+  }
 }
