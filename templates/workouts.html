@@ -82,7 +82,7 @@
 {% endif %}
 
 {% if workout_data.stat_groups %}
-<section class="section-band band-ink">
+<section class="section-band band-ink" id="training-volume">
     <div class="page-wrap">
         <div class="section-heading-grid" data-reveal>
             <div>
@@ -92,6 +92,15 @@
             <p class="chapter-label">2 / Volume by sport</p>
         </div>
 
+        <fieldset class="training-period" data-training-period hidden>
+            <legend class="sr-only">Training period</legend>
+            <div class="training-period-choices">
+                <label><input type="radio" name="training-period" value="recent" checked><span>Last 4 weeks</span></label>
+                <label><input type="radio" name="training-period" value="year"><span>This year</span></label>
+                <label><input type="radio" name="training-period" value="all"><span>All time</span></label>
+            </div>
+        </fieldset>
+
         <div class="sport-grid">
             {% for group in workout_data.stat_groups %}
             <article class="sport-column" data-reveal>
@@ -99,19 +108,19 @@
                     <i class="{{ group.icon }}" aria-hidden="true"></i>
                     <h3>{{ group.name }}</h3>
                 </header>
-                <section>
+                <section data-training-period-panel="recent">
                     <h4>Last 4 weeks</h4>
                     {% for row in group.recent %}
                     <div><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
                     {% endfor %}
                 </section>
-                <section>
+                <section data-training-period-panel="year">
                     <h4>{{ workout_data.year_label }}</h4>
                     {% for row in group.year %}
                     <div><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
                     {% endfor %}
                 </section>
-                <section>
+                <section data-training-period-panel="all">
                     <h4>All-time</h4>
                     {% for row in group.all_time %}
                     <div><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>

@@ -133,12 +133,52 @@ function initLinkTracking() {
     });
 }
 
+function initTrainingPeriod() {
+    const picker = document.querySelector('[data-training-period]');
+    if (!picker) return;
+    const panels = document.querySelectorAll('[data-training-period-panel]');
+    function update() {
+        const period = picker.querySelector('input:checked').value;
+        picker.dataset.selected = period;
+        panels.forEach(panel => { panel.hidden = panel.dataset.trainingPeriodPanel !== period; });
+    }
+    update();
+    picker.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    picker.hidden = false;
+}
+
+function initAtlasPress() {
+    const link = document.querySelector('[data-atlas-sling]');
+    if (!link) return;
+    const arrow = link.querySelector('span');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let animation;
+
+    function spring() {
+        if (reduce.matches || !arrow.animate) return;
+        animation?.cancel();
+        animation = arrow.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-4px)', offset: 0.33 },
+            { transform: 'translateX(4px)', offset: 0.63 },
+            { transform: 'translateX(0)' },
+        ], { duration: 200, easing: 'ease-out' });
+    }
+
+    link.addEventListener('pointerdown', event => { if (event.button === 0) spring(); });
+    link.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repeat) spring(); });
+    reduce.addEventListener('change', () => { if (reduce.matches) animation?.cancel(); });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initRevealAnimations();
     initImageFallbacks();
     initLinkTracking();
     initLifeCounter();
+    initTrainingPeriod();
+    initAtlasPress();
 
     setInterval(initLifeCounter, 60 * 60 * 1000);
     document.addEventListener('visibilitychange', () => {

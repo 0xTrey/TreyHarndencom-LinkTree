@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block page_styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/field-atlas.css', v=3) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/field-atlas.css', v=4) }}">
 {% endblock %}
 
 {% block content %}
@@ -10,7 +10,7 @@
             <h1 id="home-title">Trey<br><span>Harnden</span></h1>
             <p class="hero-lede">I build practical AI systems for go-to-market teams, turn side-project ideas into working software, and keep a public record of what I learn along the way.</p>
             <div class="button-row">
-                <a class="button button-rust" href="/folloze-gtm">Explore the systems <span aria-hidden="true">↗</span></a>
+                <a class="button button-rust" href="/folloze-gtm" data-atlas-sling>Explore the systems <span aria-hidden="true">↗</span></a>
                 <a class="button button-light" href="{{ site.notion_embed_url }}" target="_blank" rel="noopener" data-link-name="Public Journal">Open field journal <span aria-hidden="true">→</span></a>
             </div>
     </div>
@@ -21,7 +21,12 @@
     <p class="atlas-signature" aria-hidden="true">Field atlas / Alpine study</p>
     <div class="atlas-footer">
         <p class="atlas-location">Milwaukee, WI<span>43.0389 N / 87.9065 W</span></p>
-        <div class="atlas-tools">
+        <div class="atlas-tools" role="group" aria-label="Landscape controls">
+            <span class="atlas-tooltip" aria-hidden="true" hidden></span>
+            <div class="atlas-compass">
+                <span class="atlas-compass-face" aria-hidden="true"><span></span></span>
+                <input data-atlas-compass type="range" min="0" max="100" step="1" value="50" aria-label="Rotate landscape">
+            </div>
             <button class="atlas-tool" type="button" data-atlas-reset aria-label="Reset landscape view" title="Reset landscape view"></button>
             <button class="atlas-tool" type="button" data-atlas-motion aria-label="Pause landscape motion" aria-pressed="false" title="Pause landscape motion"></button>
         </div>
@@ -139,5 +144,5 @@
 {% endblock %}
 
 {% block page_scripts %}
-<script type="module" src="{{ url_for('static', filename='js/field-atlas.js', v=2) }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/field-atlas.js', v=3) }}"></script>
 {% endblock %}

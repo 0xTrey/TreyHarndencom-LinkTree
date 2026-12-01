@@ -18,8 +18,8 @@
     <link rel="preload" href="/static/fonts/archivo-black-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/static/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/static/css/style.css?v=10">
-    <link rel="stylesheet" href="/static/css/field-index.css?v=2">
+    <link rel="stylesheet" href="/static/css/style.css?v=11">
+    <link rel="stylesheet" href="/static/css/field-index.css?v=3">
 
 </head>
 <body class="page-workouts">
@@ -182,7 +182,7 @@
 
 
 
-<section class="section-band band-ink">
+<section class="section-band band-ink" id="training-volume">
     <div class="page-wrap">
         <div class="section-heading-grid" data-reveal>
             <div>
@@ -192,6 +192,15 @@
             <p class="chapter-label">2 / Volume by sport</p>
         </div>
 
+        <fieldset class="training-period" data-training-period hidden>
+            <legend class="sr-only">Training period</legend>
+            <div class="training-period-choices">
+                <label><input type="radio" name="training-period" value="recent" checked><span>Last 4 weeks</span></label>
+                <label><input type="radio" name="training-period" value="year"><span>This year</span></label>
+                <label><input type="radio" name="training-period" value="all"><span>All time</span></label>
+            </div>
+        </fieldset>
+
         <div class="sport-grid">
 
             <article class="sport-column" data-reveal>
@@ -199,7 +208,7 @@
                     <i class="fas fa-shoe-prints" aria-hidden="true"></i>
                     <h3>Running</h3>
                 </header>
-                <section>
+                <section data-training-period-panel="recent">
                     <h4>Last 4 weeks</h4>
 
                     <div><span>Activities / Week</span><strong>3.5</strong></div>
@@ -209,7 +218,7 @@
                     <div><span>Avg Time / Week</span><strong>1h 55m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="year">
                     <h4>2026</h4>
 
                     <div><span>Activities</span><strong>127</strong></div>
@@ -219,7 +228,7 @@
                     <div><span>Time</span><strong>74h 8m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="all">
                     <h4>All-time</h4>
 
                     <div><span>Activities</span><strong>759</strong></div>
@@ -236,7 +245,7 @@
                     <i class="fas fa-person-walking" aria-hidden="true"></i>
                     <h3>Walking</h3>
                 </header>
-                <section>
+                <section data-training-period-panel="recent">
                     <h4>Last 4 weeks</h4>
 
                     <div><span>Activities / Week</span><strong>10.2</strong></div>
@@ -246,7 +255,7 @@
                     <div><span>Avg Time / Week</span><strong>7h 0m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="year">
                     <h4>2026</h4>
 
                     <div><span>Activities</span><strong>459</strong></div>
@@ -256,7 +265,7 @@
                     <div><span>Time</span><strong>326h 43m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="all">
                     <h4>All-time</h4>
 
                     <div><span>Activities</span><strong>2,631</strong></div>
@@ -273,7 +282,7 @@
                     <i class="fas fa-dumbbell" aria-hidden="true"></i>
                     <h3>Weight Training</h3>
                 </header>
-                <section>
+                <section data-training-period-panel="recent">
                     <h4>Last 4 weeks</h4>
 
                     <div><span>Activities / Week</span><strong>3.0</strong></div>
@@ -281,7 +290,7 @@
                     <div><span>Avg Time / Week</span><strong>2h 18m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="year">
                     <h4>2026</h4>
 
                     <div><span>Activities</span><strong>120</strong></div>
@@ -289,7 +298,7 @@
                     <div><span>Time</span><strong>96h 4m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="all">
                     <h4>All-time</h4>
 
                     <div><span>Activities</span><strong>634</strong></div>
@@ -304,7 +313,7 @@
                     <i class="fas fa-bicycle" aria-hidden="true"></i>
                     <h3>Ride</h3>
                 </header>
-                <section>
+                <section data-training-period-panel="recent">
                     <h4>Last 4 weeks</h4>
 
                     <div><span>Activities / Week</span><strong>0.0</strong></div>
@@ -314,7 +323,7 @@
                     <div><span>Avg Time / Week</span><strong>0m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="year">
                     <h4>2026</h4>
 
                     <div><span>Activities</span><strong>1</strong></div>
@@ -324,7 +333,7 @@
                     <div><span>Time</span><strong>6m</strong></div>
 
                 </section>
-                <section>
+                <section data-training-period-panel="all">
                     <h4>All-time</h4>
 
                     <div><span>Activities</span><strong>289</strong></div>
@@ -468,7 +477,7 @@
     </div>
 </footer>
 
-    <script src="/static/js/main.js?v=7"></script>
+    <script src="/static/js/main.js?v=8"></script>
 
 </body>
 </html>

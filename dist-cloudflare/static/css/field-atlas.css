@@ -96,7 +96,7 @@
 }
 .atlas-location { margin: 0; color: #b1bfb6; font-size: .68rem; text-transform: uppercase; }
 .atlas-location span { display: block; margin-top: 5px; color: #70867a; }
-.atlas-tools { display: none; gap: 8px; pointer-events: auto; }
+.atlas-tools { position: relative; display: none; gap: 8px; margin-left: auto; pointer-events: auto; }
 [data-atlas-state='ready'] .atlas-tools { display: flex; }
 .atlas-tool {
     display: grid;
@@ -111,6 +111,89 @@
     cursor: pointer;
 }
 .atlas-tool:hover { color: var(--ink); background: var(--mint); }
+
+.atlas-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    z-index: 3;
+    padding: 5px 8px;
+    border: 1px solid #4e6155;
+    color: var(--paper-bright);
+    background: #101613;
+    font-size: .68rem;
+    white-space: nowrap;
+}
+
+.atlas-compass {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #4e6155;
+    background: #101613;
+}
+
+.atlas-compass:hover { border-color: var(--mint); }
+.atlas-compass:has(input:focus-visible) { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+.atlas-compass input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.atlas-compass-face {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #4e6155;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#8fa699 0deg 2deg, transparent 2deg 30deg);
+}
+
+.atlas-compass-face::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #101613;
+}
+
+.atlas-compass-face span {
+    position: absolute;
+    inset: 1px;
+    transform: rotate(var(--compass-angle, 0deg));
+}
+
+.atlas-compass-face span::before,
+.atlas-compass-face span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    background: var(--mint);
+}
+
+.atlas-compass-face span::before {
+    top: 0;
+    width: 2px;
+    height: 11px;
+}
+
+.atlas-compass-face span::after {
+    top: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
 .atlas-signature {
     position: absolute;
     top: 30px;
@@ -170,6 +253,11 @@
     .atlas-copy p { font-size: .65rem; margin-bottom: 14px; }
     .atlas-visual { height: 180px; }
 }
+@media (max-width: 280px) {
+    .atlas-footer { inset-inline: 14px; }
+    .atlas-location { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .atlas-hero * { transition: none; }
 }

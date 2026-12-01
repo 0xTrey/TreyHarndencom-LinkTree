@@ -79,6 +79,7 @@
 }
 
 .field-index-key a {
+    position: relative;
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -88,6 +89,35 @@
     font: 500 0.9375rem/1.3 var(--mono);
     text-decoration: none;
     overflow-wrap: anywhere;
+}
+
+.field-index-key a::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--rust-dark);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.field-index-key a:is(:hover, :focus, :active)::before {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .field-index-key a::before {
+        transition: transform 180ms ease-out;
+    }
+
+    .field-index-key a::after {
+        transition: translate 180ms ease-out;
+    }
+
+    .field-index-key a:is(:hover, :focus, :active)::after {
+        translate: 3px 0;
+    }
 }
 
 .field-index-key a::after {

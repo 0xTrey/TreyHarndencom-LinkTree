@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createElement, Pause, Play, RotateCcw } from 'lucide';
+import { wireAtlasCompass } from './atlas-compass.js';
+import { wireAtlasTooltips } from './atlas-tooltips.js';
 
 const root = document.querySelector('[data-field-atlas]');
 if (root) boot(root);
@@ -20,6 +22,7 @@ async function boot(root) {
     let model;
     let renderer;
     let timeout;
+    let tooltips;
     const markers = [];
     const projection = new THREE.Vector3();
 
@@ -29,10 +32,10 @@ async function boot(root) {
     function updateMotion() {
         const label = paused ? 'Resume landscape motion' : 'Pause landscape motion';
         motion.setAttribute('aria-label', label);
-        motion.title = label;
         motion.setAttribute('aria-pressed', String(paused));
         root.dataset.atlasPaused = String(paused);
         icon(motion, paused ? Play : Pause);
+        tooltips?.refresh();
     }
     icon(reset, RotateCcw);
     updateMotion();
@@ -88,6 +91,21 @@ async function boot(root) {
     canvas.style.touchAction = 'pan-y';
     controls.update();
 
+    function setOrbit(theta, phi = controls.getPolarAngle()) {
+        const offset = camera.position.clone().sub(controls.target);
+        const spherical = new THREE.Spherical().setFromVector3(offset);
+        spherical.theta = THREE.MathUtils.clamp(theta, controls.minAzimuthAngle, controls.maxAzimuthAngle);
+        spherical.phi = THREE.MathUtils.clamp(phi, controls.minPolarAngle, controls.maxPolarAngle);
+        camera.position.copy(controls.target).add(offset.setFromSpherical(spherical));
+        controls.update();
+        render();
+    }
+
+    const compass = wireAtlasCompass(root.querySelector('[data-atlas-compass]'),
+        () => controls.getAzimuthalAngle(), setOrbit,
+        controls.minAzimuthAngle, controls.maxAzimuthAngle, controls.getAzimuthalAngle());
+    tooltips = wireAtlasTooltips(root.querySelector('.atlas-tooltip'), [reset, motion]);
+
     function resize() {
         const { width, height } = canvas.getBoundingClientRect();
         if (!width || !height) return;
@@ -105,6 +123,7 @@ async function boot(root) {
     function render() {
         if (disposed || !model) return;
         renderer.render(scene, camera);
+        compass.update();
         markers.forEach(({ object, link }) => {
             object.getWorldPosition(projection).project(camera);
             link.style.left = `${(projection.x + 1) * 50}%`;
@@ -162,15 +181,9 @@ async function boot(root) {
         const step = { ArrowLeft: -.12, ArrowRight: .12, ArrowUp: -.08, ArrowDown: .08 }[event.key];
         if (step === undefined) return;
         event.preventDefault();
-        const offset = camera.position.clone().sub(controls.target);
-        const spherical = new THREE.Spherical().setFromVector3(offset);
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') spherical.theta += step;
-        else spherical.phi += step;
-        spherical.theta = THREE.MathUtils.clamp(spherical.theta, -.2, 1.6);
-        spherical.phi = THREE.MathUtils.clamp(spherical.phi, .55, 1.2);
-        camera.position.copy(controls.target).add(offset.setFromSpherical(spherical));
-        controls.update();
-        render();
+        const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+        setOrbit(controls.getAzimuthalAngle() + (horizontal ? step : 0),
+            controls.getPolarAngle() + (horizontal ? 0 : step));
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -194,6 +207,8 @@ async function boot(root) {
         resizeObserver.disconnect();
         intersection.disconnect();
         controls.dispose();
+        compass.dispose();
+        tooltips.dispose();
         motion.removeEventListener('click', onMotion);
         reset.removeEventListener('click', resetView);
         canvas.removeEventListener('keydown', onKey);
